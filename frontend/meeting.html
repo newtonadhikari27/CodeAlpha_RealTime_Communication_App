@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Meeting - ConnectHub</title>
+  <link rel="icon" type="image/svg+xml" href="assets/logo.svg">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/meeting.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body class="meeting-page" data-page="meeting">
+  <!-- Top bar -->
+  <div class="meeting-topbar">
+    <a class="brand" href="index.html">
+      <svg class="logo" viewBox="0 0 48 48" fill="none"><rect x="4" y="8" width="26" height="22" rx="7" fill="url(#g1)"/><path d="M30 15l10-5v20l-10-5v-10z" fill="#22d3ee"/><circle cx="14" cy="19" r="3.4" fill="#fff" opacity=".92"/><circle cx="22" cy="19" r="3.4" fill="#fff" opacity=".65"/><defs><linearGradient id="g1" x1="4" y1="8" x2="30" y2="30"><stop stop-color="#6366f1"/><stop offset="1" stop-color="#8b5cf6"/></linearGradient></defs></svg>
+      <span class="hidden" style="display:none">ConnectHub</span>
+    </a>
+    <div class="mt-title">
+      <div class="t" id="meeting-title">Loading meeting...</div>
+      <div class="s">
+        <span class="code-chip"><span id="meeting-id-code">...</span>
+          <button id="copy-id" title="Copy meeting ID">COPY</button>
+        </span>
+        <span class="badge badge-scheduled" id="meeting-status">JOINING</span>
+        <span id="meeting-timer" class="mono small muted">00:00</span>
+        <span class="connection-pill" id="connection-pill">Connecting</span>
+      </div>
+    </div>
+    <div class="mt-right">
+      <button class="btn btn-sm btn-ghost" id="copy-invite">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
+        <span>Invite</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- Stage -->
+  <div class="meeting-stage">
+    <div id="video-grid"></div>
+
+    <div class="meeting-events" id="meeting-events"></div>
+    <div class="media-banner hidden" id="media-banner"></div>
+
+    <!-- Chat panel -->
+    <aside class="side-panel" id="chat-panel">
+      <div class="panel-head">
+        <h3>Chat <span class="count" id="chat-count"></span></h3>
+        <button class="panel-close" data-close-panel="chat-panel" aria-label="Close chat">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+      <div class="panel-body">
+        <div id="chat-messages"></div>
+      </div>
+      <div id="typing-indicator"></div>
+      <form class="chat-form" id="chat-form">
+        <input type="text" id="chat-input" maxlength="2000" placeholder="Message everyone..." autocomplete="off">
+        <button type="submit" class="send-btn" id="chat-send" aria-label="Send message">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+        </button>
+      </form>
+    </aside>
+
+    <!-- Participants panel -->
+    <aside class="side-panel" id="participants-panel">
+      <div class="panel-head">
+        <h3>Participants <span class="count" id="people-count"></span></h3>
+        <button class="panel-close" data-close-panel="participants-panel" aria-label="Close participants">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+      <div class="panel-body">
+        <div id="participants-list"><div class="spinner" style="margin:20px auto"></div></div>
+      </div>
+    </aside>
+
+    <!-- Files panel -->
+    <aside class="side-panel" id="files-panel">
+      <div class="panel-head">
+        <h3>Shared files</h3>
+        <button class="panel-close" data-close-panel="files-panel" aria-label="Close files">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+      <div class="panel-body">
+        <div class="drop-zone" id="file-drop-zone">
+          <b>Drop a file here</b> or click to browse<br>
+          <span class="small">Max 25 MB per file - executable uploads are blocked</span>
+        </div>
+        <input type="file" id="file-input" class="hidden">
+        <div id="upload-progress" class="hidden">
+          <div class="small muted">Uploading...</div>
+          <div class="progress-bar"><i id="upload-progress-bar"></i></div>
+        </div>
+        <div id="files-list"></div>
+      </div>
+    </aside>
+
+    <!-- Whiteboard -->
+    <div class="wb-panel" id="wb-panel">
+      <div class="wb-toolbar">
+        <div class="wb-tools">
+          <button class="wb-tool active" id="wb-tool-pen" title="Pen">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 19l7-7 3 3-7 7-3-3z"/><path d="M18 13l-1.5-7.5L2 2l3.5 14.5L13 18l5-5z"/></svg>
+          </button>
+          <button class="wb-tool" id="wb-tool-eraser" title="Eraser">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M20 20H8L2.7 14.7a1 1 0 0 1 0-1.4L12 4a2 2 0 0 1 2.8 0l5.2 5.2a2 2 0 0 1 0 2.8L13 19"/><line x1="8" y1="20" x2="20" y2="20"/></svg>
+          </button>
+          <button class="wb-tool" id="wb-tool-text" title="Text">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><polyline points="4 7 4 4 20 4 20 7"/><line x1="9" y1="20" x2="15" y2="20"/><line x1="12" y1="4" x2="12" y2="20"/></svg>
+          </button>
+        </div>
+        <div class="wb-colors" id="wb-colors"></div>
+        <label class="wb-size-wrap">
+          <input type="color" id="wb-color-picker" value="#6366f1" aria-label="Custom color">
+        </label>
+        <div class="wb-size-wrap">
+          Size
+          <input type="range" id="wb-size" min="1" max="30" value="4">
+          <span id="wb-size-val">4</span>
+        </div>
+        <div class="spacer"></div>
+        <button class="btn btn-sm btn-ghost" id="wb-download" title="Save as PNG">Save PNG</button>
+        <button class="btn btn-sm btn-danger" id="wb-clear">Clear</button>
+        <button class="btn btn-sm btn-primary" id="wb-close">Close board</button>
+      </div>
+      <div id="wb-canvas-wrap">
+        <canvas id="wb-canvas"></canvas>
+        <input type="text" id="wb-text-input" placeholder="Type and press Enter" autocomplete="off">
+        <div class="wb-note">Strokes sync live for every participant</div>
+      </div>
+    </div>
+
+    <!-- Join overlay -->
+    <div class="join-overlay" id="join-overlay">
+      <div class="overlay-inner" id="overlay-inner">
+        <div class="spinner"></div>
+        <h2>Joining meeting...</h2>
+        <p class="m-desc">Authenticating and preparing your room.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Control toolbar -->
+  <div class="toolbar">
+    <div class="tool-group">
+      <button class="ctl" id="btn-mic" title="Toggle microphone">
+        <span class="bubble"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="22"/></svg></span>
+        <span class="ctl-lbl">Mic</span>
+      </button>
+      <button class="ctl" id="btn-cam" title="Toggle camera">
+        <span class="bubble"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="2" y="6" width="14" height="12" rx="2"/><path d="M22 8.5v7l-6-3.5z"/></svg></span>
+        <span class="ctl-lbl">Camera</span>
+      </button>
+      <button class="ctl" id="btn-share" title="Share your screen">
+        <span class="bubble"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg></span>
+        <span class="ctl-lbl">Share</span>
+      </button>
+      <button class="ctl" id="btn-board" title="Collaborative whiteboard">
+        <span class="bubble"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="3" width="18" height="14" rx="2"/><line x1="3" y1="17" x2="21" y2="17"/><line x1="9" y1="21" x2="15" y2="21"/></svg></span>
+        <span class="ctl-lbl">Board</span>
+      </button>
+    </div>
+    <div class="tool-divider"></div>
+    <div class="tool-group">
+      <button class="ctl" id="btn-chat" title="Chat">
+        <span class="bubble"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></span>
+        <span class="ctl-lbl">Chat</span>
+      </button>
+      <button class="ctl" id="btn-people" title="Participants">
+        <span class="bubble"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></span>
+        <span class="ctl-lbl">People</span>
+      </button>
+      <button class="ctl" id="btn-files" title="Files">
+        <span class="bubble"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M13 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><polyline points="13 2 13 9 20 9"/></svg></span>
+        <span class="ctl-lbl">Files</span>
+      </button>
+    </div>
+    <div class="tool-divider"></div>
+    <div class="tool-group">
+      <button class="ctl danger-ctl leave" id="btn-leave" title="Leave meeting">
+        <span class="bubble"><span>Leave</span></span>
+      </button>
+      <button class="ctl danger-ctl" id="btn-end" title="End meeting for everyone">
+        <span class="bubble"><span>End</span></span>
+      </button>
+    </div>
+  </div>
+
+  <script src="js/main.js"></script>
+  <script src="js/signaling.js"></script>
+  <script src="js/webrtc.js"></script>
+  <script src="js/chat.js"></script>
+  <script src="js/participants.js"></script>
+  <script src="js/screen-sharing.js"></script>
+  <script src="js/file-sharing.js"></script>
+  <script src="js/whiteboard.js"></script>
+  <script src="js/meeting.js"></script>
+</body>
+</html>

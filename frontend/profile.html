@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Profile - ConnectHub</title>
+  <link rel="icon" type="image/svg+xml" href="assets/logo.svg">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/dashboard.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body data-page="profile">
+  <header class="navbar" id="navbar"></header>
+
+  <main class="container page">
+    <div class="page-head">
+      <div>
+        <h2>Account settings</h2>
+        <p class="sub">Manage your profile, picture and password.</p>
+      </div>
+      <button class="btn btn-danger" id="btn-logout">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+        Log out
+      </button>
+    </div>
+
+    <div class="stats-row">
+      <div class="stat-card"><div class="num" id="stat-hosted">-</div><div class="lbl">Meetings hosted</div></div>
+      <div class="stat-card"><div class="num" id="stat-joined">-</div><div class="lbl">Meetings joined</div></div>
+      <div class="stat-card"><div class="num" id="stat-files">-</div><div class="lbl">Files shared</div></div>
+    </div>
+
+    <div class="profile-head" id="profile-head">
+      <div class="spinner" style="margin:20px auto"></div>
+    </div>
+
+    <div class="grid-2">
+      <div class="card">
+        <div class="card-title">Profile details</div>
+        <div id="profile-error" class="form-error hidden"></div>
+        <form id="profile-form" novalidate>
+          <div class="field">
+            <label>Username</label>
+            <input type="text" value="..." disabled>
+            <div class="input-hint" id="pf-username"></div>
+          </div>
+          <div class="field">
+            <label for="first_name">First name</label>
+            <input type="text" id="first_name" maxlength="60" placeholder="First name">
+          </div>
+          <div class="field">
+            <label for="last_name">Last name</label>
+            <input type="text" id="last_name" maxlength="60" placeholder="Last name">
+          </div>
+          <div class="field">
+            <label for="email">Email</label>
+            <input type="email" id="email" placeholder="you@company.com" required>
+          </div>
+          <button type="submit" class="btn btn-primary">Save changes</button>
+        </form>
+      </div>
+
+      <div class="card">
+        <div class="card-title">Change password</div>
+        <div id="pw-error" class="form-error hidden"></div>
+        <form id="password-form" novalidate>
+          <div class="field">
+            <label for="old_password">Current password</label>
+            <input type="password" id="old_password" autocomplete="current-password" required>
+          </div>
+          <div class="field">
+            <label for="new_password">New password</label>
+            <input type="password" id="new_password" autocomplete="new-password" required>
+            <div class="input-hint">At least 8 characters, with letters and numbers.</div>
+          </div>
+          <div class="field">
+            <label for="confirm_password">Confirm new password</label>
+            <input type="password" id="confirm_password" autocomplete="new-password" required>
+          </div>
+          <button type="submit" class="btn btn-primary">Update password</button>
+        </form>
+      </div>
+    </div>
+  </main>
+
+  <script src="js/main.js"></script>
+  <script src="js/profile.js"></script>
+  <script>App.renderNavbar('');</script>
+</body>
+</html>

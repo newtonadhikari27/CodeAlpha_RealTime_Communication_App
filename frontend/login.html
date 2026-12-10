@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Log in - ConnectHub</title>
+  <link rel="icon" type="image/svg+xml" href="assets/logo.svg">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body data-page="login">
+  <header class="navbar" id="navbar"></header>
+
+  <main class="auth-wrap">
+    <aside class="auth-side">
+      <div class="quote">Your room is ready.<br>The conversation starts now.</div>
+      <p class="quote-sub">Log in to host meetings, share your screen and collaborate on a live whiteboard with your team.</p>
+      <ul>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M20 6 9 17l-5-5"/></svg> Peer-to-peer video &amp; audio</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M20 6 9 17l-5-5"/></svg> Real-time chat &amp; file exchange</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M20 6 9 17l-5-5"/></svg> Collaborative whiteboard</li>
+      </ul>
+    </aside>
+    <section class="auth-main">
+      <div class="auth-card">
+        <div class="card">
+          <h2>Welcome back</h2>
+          <p class="auth-sub">Log in with your username or email address.</p>
+          <div id="form-error" class="form-error hidden"></div>
+          <form id="login-form" novalidate>
+            <div class="field">
+              <label for="username">Username or email</label>
+              <input type="text" id="username" autocomplete="username" placeholder="you@company.com" required>
+            </div>
+            <div class="field">
+              <label for="password">Password</label>
+              <div class="pw-wrap">
+                <input type="password" id="password" autocomplete="current-password" placeholder="Your password" required>
+                <button type="button" class="pw-toggle" id="pw-toggle">Show</button>
+              </div>
+            </div>
+            <button type="submit" class="btn btn-primary btn-lg" style="width:100%">Log in</button>
+          </form>
+          <p class="auth-switch">New here? <a href="register.html">Create an account</a></p>
+          <div class="demo-hint">
+            Demo accounts (created by <span class="mono">python manage.py seed_demo</span>): click to fill -
+            <span class="mono" data-demo-user="host">host</span>,
+            <span class="mono" data-demo-user="alice">alice</span>,
+            <span class="mono" data-demo-user="bob">bob</span>,
+            <span class="mono" data-demo-user="carol">carol</span>
+            - password <span class="mono">Demo@1234</span>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="js/main.js"></script>
+  <script src="js/auth.js"></script>
+  <script>App.renderNavbar('');</script>
+</body>
+</html>

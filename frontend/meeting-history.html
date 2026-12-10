@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Meeting history - ConnectHub</title>
+  <link rel="icon" type="image/svg+xml" href="assets/logo.svg">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/dashboard.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body data-page="history">
+  <header class="navbar" id="navbar"></header>
+
+  <main class="container page">
+    <div class="page-head">
+      <div>
+        <h2>Meeting history</h2>
+        <p class="sub" id="history-count">Loading...</p>
+      </div>
+    </div>
+
+    <div class="filter-row" id="scope-filters">
+      <button class="filter-chip active" data-scope="all">All meetings</button>
+      <button class="filter-chip" data-scope="hosted">Hosted by me</button>
+      <button class="filter-chip" data-scope="joined">Joined</button>
+      <span style="width:14px"></span>
+      <button class="filter-chip active" data-status="all">Any status</button>
+      <button class="filter-chip" data-status="live">Live</button>
+      <button class="filter-chip" data-status="ended">Ended</button>
+      <button class="filter-chip" data-status="scheduled">Scheduled</button>
+    </div>
+
+    <div class="table-wrap">
+      <table class="table">
+        <thead>
+          <tr>
+            <th>Title</th>
+            <th>Meeting ID</th>
+            <th>Status</th>
+            <th>Role</th>
+            <th>Date</th>
+            <th>Duration</th>
+          </tr>
+        </thead>
+        <tbody id="history-body">
+          <tr><td colspan="6"><div class="spinner" style="margin:18px auto"></div></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </main>
+
+  <script src="js/main.js"></script>
+  <script src="js/meeting-history.js"></script>
+  <script>App.renderNavbar('history');</script>
+</body>
+</html>

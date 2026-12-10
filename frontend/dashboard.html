@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard - ConnectHub</title>
+  <link rel="icon" type="image/svg+xml" href="assets/logo.svg">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/dashboard.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body data-page="dashboard">
+  <header class="navbar" id="navbar"></header>
+
+  <main class="container page">
+    <div class="page-head">
+      <div>
+        <h2 id="greeting">Welcome back!</h2>
+        <p class="sub">Create a room, join a call or catch up on what you missed.</p>
+      </div>
+      <div class="notif-wrap">
+        <button class="btn btn-icon btn-ghost" id="notif-btn" title="Notifications" aria-label="Notifications">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+        </button>
+        <span class="notif-badge hidden" id="notif-badge"></span>
+        <div class="notif-panel hidden" id="notif-panel"></div>
+      </div>
+    </div>
+
+    <div class="stats-row">
+      <div class="stat-card"><div class="num" id="stat-hosted">-</div><div class="lbl">Meetings hosted</div></div>
+      <div class="stat-card"><div class="num" id="stat-joined">-</div><div class="lbl">Meetings joined</div></div>
+      <div class="stat-card"><div class="num" id="stat-files">-</div><div class="lbl">Files shared</div></div>
+    </div>
+
+    <div class="dash-grid">
+      <div>
+        <div class="action-cards">
+          <div class="action-card">
+            <div class="ac-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></div>
+            <h3>New meeting</h3>
+            <p>Generate a unique meeting ID and a shareable invitation link.</p>
+            <button class="btn btn-primary" id="btn-create">Create meeting</button>
+          </div>
+          <div class="action-card">
+            <div class="ac-icon" style="background:linear-gradient(135deg,#0891b2,#22d3ee)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><polygon points="23 7 16 12 23 17 23 7"/><rect x="1" y="5" width="15" height="14" rx="2"/></svg></div>
+            <h3>Join a meeting</h3>
+            <p>Paste a meeting code or a full invitation link.</p>
+            <div class="join-inline wide">
+              <input type="text" id="join-input" placeholder="e.g. ktx-mbrq-wsp or link" aria-label="Meeting code">
+              <button class="btn btn-primary" id="join-go">Join</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-title">Recent meetings <a class="side" href="meeting-history.html">Full history →</a></div>
+          <div class="rows" id="recent-meetings">
+            <div class="spinner" style="margin:20px auto"></div>
+          </div>
+        </div>
+      </div>
+
+      <div>
+        <div class="card">
+          <div class="card-title">Quick links</div>
+          <div class="quick-links">
+            <a class="quick-link" href="meeting-history.html">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+              Meeting history <span class="arrow">→</span></a>
+            <a class="quick-link" href="profile.html">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+              Account settings <span class="arrow">→</span></a>
+          </div>
+        </div>
+
+        <div class="card" style="margin-top:18px">
+          <div class="card-title">Shared files</div>
+          <div id="my-files"><div class="spinner" style="margin:20px auto"></div></div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <script src="js/main.js"></script>
+  <script src="js/dashboard.js"></script>
+  <script>App.renderNavbar('dashboard');</script>
+</body>
+</html>

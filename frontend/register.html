@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Create account - ConnectHub</title>
+  <link rel="icon" type="image/svg+xml" href="assets/logo.svg">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body data-page="register">
+  <header class="navbar" id="navbar"></header>
+
+  <main class="auth-wrap">
+    <aside class="auth-side">
+      <div class="quote">One account.<br>Every meeting you host.</div>
+      <p class="quote-sub">Create your ConnectHub account to manage meeting rooms, participants and shared files from a personal dashboard.</p>
+      <ul>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M20 6 9 17l-5-5"/></svg> Free and browser based</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M20 6 9 17l-5-5"/></svg> Your meeting history stays organized</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M20 6 9 17l-5-5"/></svg> Private rooms with invitation links</li>
+      </ul>
+    </aside>
+    <section class="auth-main">
+      <div class="auth-card">
+        <div class="card">
+          <h2>Create your account</h2>
+          <p class="auth-sub">Takes less than a minute.</p>
+          <div id="form-error" class="form-error hidden"></div>
+          <form id="register-form" novalidate>
+            <div class="field">
+              <label for="username">Username</label>
+              <input type="text" id="username" autocomplete="username" placeholder="e.g. dana.dev" required>
+              <div class="field-error" id="username-error"></div>
+            </div>
+            <div class="field">
+              <label for="email">Email</label>
+              <input type="email" id="email" autocomplete="email" placeholder="you@company.com" required>
+              <div class="field-error" id="email-error"></div>
+            </div>
+            <div class="field">
+              <label for="password">Password</label>
+              <input type="password" id="password" autocomplete="new-password" placeholder="At least 8 characters" required>
+              <div class="field-error" id="password-error"></div>
+            </div>
+            <div class="field">
+              <label for="confirm-password">Confirm password</label>
+              <input type="password" id="confirm-password" autocomplete="new-password" placeholder="Repeat your password" required>
+              <div class="field-error" id="confirm-error"></div>
+            </div>
+            <button type="submit" class="btn btn-primary btn-lg" style="width:100%">Create account</button>
+          </form>
+          <p class="auth-switch">Already have an account? <a href="login.html">Log in</a></p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="js/main.js"></script>
+  <script src="js/auth.js"></script>
+  <script>App.renderNavbar('');</script>
+</body>
+</html>

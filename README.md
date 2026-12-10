@@ -1,7 +1,7 @@
 # ConnectHub - Real-Time Video Conferencing and Collaboration Platform
 
 A complete, production-style real-time communication web application built for the
-**CodeAlpha Full Stack Development Internship - Task 4**.
+**CodeAlpha Full Stack Development **.
 
 ConnectHub lets authenticated users create meeting rooms, invite participants, and
 collaborate through **multi-user video/audio calls (WebRTC)**, **screen sharing**,
